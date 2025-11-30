@@ -189,9 +189,9 @@ class Hoop {
 
         // Difficulty Adjustments
         let rimForgiveness = 0; // Extra space allowed
-        if (difficulty === 'BEGINNER') rimForgiveness = 8;
-        else if (difficulty === 'AMATEUR') rimForgiveness = 4;
-        else if (difficulty === 'PRO') rimForgiveness = 0;
+        if (difficulty === 'BEGINNER') rimForgiveness = 6;
+        else if (difficulty === 'AMATEUR') rimForgiveness = 2;
+        else if (difficulty === 'PRO') rimForgiveness = -1;
 
         // 1. Check Collision with Front Rim Point
         this.resolveCircleCollision(ball, frontRimX, rimY);
@@ -248,7 +248,7 @@ class Hoop {
             const dot = ball.vel.x * nx + ball.vel.y * ny;
 
             // Add some energy loss (damping)
-            const bounce = 0.7;
+            const bounce = 0.85;
 
             ball.vel.x = (ball.vel.x - 2 * dot * nx) * bounce;
             ball.vel.y = (ball.vel.y - 2 * dot * ny) * bounce;
@@ -360,6 +360,16 @@ function onPointerUp(e) {
 
     let velX = Math.cos(angle) * power;
     let velY = Math.sin(angle) * power;
+
+    // Add slight human imperfection (jitter)
+    // Small random angle deviation +/- 1 degree
+    let jitter = (Math.random() - 0.5) * 0.05;
+    let ca = Math.cos(jitter);
+    let sa = Math.sin(jitter);
+    let jVelX = velX * ca - velY * sa;
+    let jVelY = velX * sa + velY * ca;
+    velX = jVelX;
+    velY = jVelY;
 
     // Only shoot if dragged enough
     if (power > 2) {
