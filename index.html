@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Basketball Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <div id="ui-layer">
+            <div id="scoreboard">
+                <div class="score-box player">
+                    <span class="label">PLAYER</span>
+                    <span class="score" id="player-score">0</span>
+                </div>
+                <div class="timer-box">
+                    <span id="turn-indicator">YOUR TURN</span>
+                </div>
+                <div class="score-box computer">
+                    <span class="label">COMPUTER</span>
+                    <span class="score" id="computer-score">0</span>
+                </div>
+            </div>
+
+            <div id="start-screen" class="screen active">
+                <h1>HOOPS MASTER</h1>
+                <p>Select Difficulty:</p>
+                <div class="difficulty-buttons">
+                    <button class="btn difficulty-btn" data-difficulty="BEGINNER">BEGINNER</button>
+                    <button class="btn difficulty-btn" data-difficulty="AMATEUR">AMATEUR</button>
+                    <button class="btn difficulty-btn" data-difficulty="PRO">PRO</button>
+                </div>
+                <!-- Hidden start button kept for compatibility if needed, but we use difficulty buttons now -->
+                <button id="start-btn" class="btn hidden">START GAME</button>
+            </div>
+
+            <div id="game-over-screen" class="screen hidden">
+                <h1 id="result-title">GAME OVER</h1>
+                <p id="result-message">Final Score: 0 - 0</p>
+                <button id="restart-btn" class="btn">PLAY AGAIN</button>
+            </div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
